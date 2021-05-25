@@ -54,5 +54,23 @@ public class NewService extends Service {
     }
 }  
 ``` 
-Next, build your service. Then, edit the start script and add these options: `--observer --bootstrap YOUR_IP:9011 -p 9012`
-To run it on port 9012 and connect it to the Data-Processing service.
+Next, build your service. Then, edit the start script and add these options: `--observer --bootstrap YOUR_IP:9011 -p 9012` to run it on port 9012 and connect it to the Data-Processing service.
+
+Now we want to test our method. In the interactive command line of your service type:
+```
+registerUserAgent('alice', 'pwalice')
+```
+To be registered as alice. Then run you method with:
+```
+invoke('i5.las2peer.services.newService.NewService@1.0.0','helloWorld', '')
+```
+Here you should see 
+```
+result:	Hello World!
+```
+And you can verify that your custom message has submitted to the database by running 
+```
+select * from message order by id desc limit 10;
+``` 
+ on your database.
+### 
