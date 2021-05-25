@@ -23,12 +23,12 @@ First you need to set up the database for storing the monitoring data.
   (at least the `databasePassword` field)
 * make sure you are using Java 14:
   ```
-  export JAVA_HOME=`/usr/libexec/java_home -v 14`
+  (Mac OS) export JAVA_HOME=`/usr/libexec/java_home -v 14`
   java -version
   ```
 
 * Build the project:
 
   ```
-  ant build
+  ant all
   ```
