@@ -1,3 +1,4 @@
+
 In this tutorial you will learn basic concepts of MOBSOS and how to set up required services locally. We will start a test las2peer network and use some features of the MOBSOS. It is highly recommended to be familiar with las2peer and starting las2peer networks 
 (useful docs: 
 [Step by Step First Service](https://github.com/rwth-acis/las2peer-template-project/wiki/Step-By-Step%3A-First-Service), 
@@ -37,3 +38,21 @@ First you need to set up the database for storing the monitoring data.
   ```
   ./bin/start_network.sh
   ```
+  this will run the service listening on port 9011
+
+### Custom Las2Peer Service
+In this step we set up the service whose metrics we want to observe. It is recommended to read [this manual](https://github.com/rwth-acis/mobsos-data-processing/wiki/Manual) here.
+We implement a toy service that has only one method which returns 'hello world' and sends a random number from 0 to 100 as a metric to the MOBSOS. Here is its code:
+```java
+public class NewService extends Service {  
+    public String helloWorld() {  
+        int randomNumber = (int) Math.floor(Math.random() * 100);  
+        Context.get().monitorEvent(
+                MonitoringEvent.SERVICE_CUSTOM_MESSAGE_1,
+                String.valueOf(randomNumber));  
+        return "Hello World!";
+    }
+}  
+``` 
+Next, build your service. Then, edit the start script and add these options: `--observer --bootstrap YOUR_IP:9011 -p 9012`
+To run it on port 9012 and connect it to the Data-Processing service.
