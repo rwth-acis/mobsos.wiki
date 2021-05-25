@@ -32,3 +32,8 @@ First you need to set up the database for storing the monitoring data.
   ```
   ant all
   ```
+
+* Run the service
+  ```
+  ./bin/start_network.sh
+  ```
