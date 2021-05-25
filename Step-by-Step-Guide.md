@@ -19,7 +19,8 @@ First you need to set up the database for storing the monitoring data.
   ```
   mysql -u root LAS2PEERMON < etc/create_database.sql
   ```
-
+* Update `etc/i5.las2peer.services.mobsos.dataProcessing.MobSOSDataProcessingService.properties` file  
+  (at least the `databasePassword` field)
 * make sure you are using Java 14:
   ```
   export JAVA_HOME=`/usr/libexec/java_home -v 14`
