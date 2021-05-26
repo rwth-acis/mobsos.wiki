@@ -73,4 +73,26 @@ And you can verify that your custom message has submitted to the database by run
 select * from message order by id desc limit 10;
 ``` 
  on your database.
-### 
+### Contact Service
+clone the project and build it. Make sure port 8080 is open before running it.
+```
+./gradlew clean build
+```
+Then, edit the start script and add these options: `--bootstrap YOUR_IP:9011 -p 9013` to run it on port 9013 and connect it to the network
+
+### Query Visualization Service
+Now we want to visualize our metric. Edit the property file in the `etc` directory. Then build the project 
+```
+./gradlew clean build
+```
+Then edit the start script same as the contact service and run it.
+
+Then we will run the frontend server. Change directory to frontend, and run the following:
+```
+npm install
+```
+
+Then you can run the server by:
+```
+node index.js
+```
