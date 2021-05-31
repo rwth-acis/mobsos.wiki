@@ -1,4 +1,5 @@
 
+
 In this tutorial you will learn basic concepts of MOBSOS and how to set up required services locally. We will start a test las2peer network and use some features of the MOBSOS. It is highly recommended to be familiar with las2peer and starting las2peer networks 
 (useful docs: 
 [Step by Step First Service](https://github.com/rwth-acis/las2peer-template-project/wiki/Step-By-Step%3A-First-Service), 
@@ -88,3 +89,16 @@ Now we want to visualize our metric. Edit the property file in the `etc` directo
 Then, edit the start script and add these options: `--bootstrap YOUR_IP:9011 -p 9014` to run it on port 9014 and connect it to the network
 
 Then we will run the frontend server. To do so, follow the steps in the [README](https://github.com/rwth-acis/mobsos-query-visualization/blob/development/README.md#frontend)
+
+Then in your browser open [http://localhost:5500/](http://localhost:5500/) and login using your oidc credentials. 
+
+Click on manage databases, add your database properties. 
+
+Then you can run the following SQL query to see the metric values:
+```sql
+SELECT remarks FROM message 
+WHERE event = 'SERVICE_CUSTOM_MESSAGE_1'
+ORDER BY id DESC
+LIMIT 10
+```
+
