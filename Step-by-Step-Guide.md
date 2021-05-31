@@ -85,7 +85,7 @@ Now we want to visualize our metric. Edit the property file in the `etc` directo
 ```
 ./gradlew clean build
 ```
-Then edit the start script same as the contact service and run it.
+Then, edit the start script and add these options: `--bootstrap YOUR_IP:9011 -p 9014` to run it on port 9013 and connect it to the network
 
 Then we will run the frontend server. Change directory to frontend, and run the following:
 ```
