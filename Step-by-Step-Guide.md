@@ -105,10 +105,10 @@ LIMIT 10
 You can have a more beautiful visualization like histogram by changing the query to: 
 
 ```sql
-select floor(remarks/10)*10 as bin, count(*) as count from message 
-where event = 'SERVICE_CUSTOM_MESSAGE_1'
-group by bin
-order by bin desc
+SELECT floor(remarks/10)*10 AS bin, count(*) AS count FROM message 
+WHERE event = 'SERVICE_CUSTOM_MESSAGE_1'
+GROUP BY bin
+ORDER BY bin DESC
 ```
 
 And changing the visualization type to _Google Bar Chart_.
