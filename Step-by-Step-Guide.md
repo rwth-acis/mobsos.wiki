@@ -56,6 +56,7 @@ public class NewService extends Service {
 }  
 ``` 
 Next, build your service. Then, edit the start script and add these options: `--observer --bootstrap YOUR_IP:9011 -p 9012` to run it on port 9012 and connect it to the Data-Processing service.
+This will also start webConnector on port 8080. On editing other services' start script you should remove the `startWebConnector` command otherwise you will get "port is already in use" error.
 
 Now we want to test our method. In the interactive command line of your service type:
 ```
@@ -75,7 +76,7 @@ select * from message order by id desc limit 10;
 ``` 
  on your database.
 ### Contact Service
-clone the project and build it. Make sure port 8080 is open before running it.
+clone the project and build it. make sure java version is 8.
 ```
 ./gradlew clean build
 ```
@@ -88,11 +89,18 @@ Now we want to visualize our metric. Edit the property file in the `etc` directo
 ```
 Then, edit the start script and add these options: `--bootstrap YOUR_IP:9011 -p 9014` to run it on port 9014 and connect it to the network
 
+To check every service is connected you can use las2peer node frontend: http://localhost:8080/las2peer/webapp/status
+You should see nodes with 9012, 9013, 9014 ports on the _Known Nodes In Network_ part. If any service is not visible there you can restart that node.
+
 Then we will run the frontend server. To do so, follow the steps in the [README](https://github.com/rwth-acis/mobsos-query-visualization/blob/development/README.md#frontend)
 
 Then in your browser open [http://localhost:5500/](http://localhost:5500/) and login using your oidc credentials. 
 
-Click on manage databases, add your database properties. 
+Click on manage databases, add your database properties.  Use the following data:
+* _Database Key_: `localhost`
+* _database_: `las2peermon`
+* _host_: `localhost`
+
 
 Then you can run the following SQL query to see the metric values:
 ```sql
@@ -112,3 +120,41 @@ ORDER BY bin DESC
 ```
 
 And changing the visualization type to _Google Bar Chart_.
+
+For more information refer to this [Manual](https://github.com/rwth-acis/mobsos-query-visualization/wiki/Tutorial)
+
+### Success Modeling Service
+Edit properties file to set database variables and build the project:
+```
+./gradlew clean build --info
+```
+Edit the start script as before to run it on port 9015
+
+### Evaluation Center
+
+In the file `environments.ts`:
+  * Change `useLas2peerServiceDiscovery` to `false` 
+  * Change `las2peerWebConnectorUrl` to `http://127.0.0.1:8080` 
+
+
+Run `ng serve` to run the server. Navigate to `http://localhost:4200/`
+
+Log yourself in using the top right corner button.
+Click on your avatar _--->_ _Manage Groups_. There you can create a community.
+
+Now on the top left corner you can select your newly created community. (Refreshing the page may be necessary)
+
+Now select `switch application` and select your custom las2peer service (eg. `i5.las2peer.services.newService.NewService`)
+
+Toggle the edit mode.
+Click on _+_ near _System Quality_.  Choose a name for your factor. Click _add measure_. Enter the following data:
+* name: myMeasure
+* query name: myQuery
+* SQL: 
+	`SELECT floor(remarks/10)*10 AS bin, count(*) AS count FROM message WHERE event = 'SERVICE_CUSTOM_MESSAGE_1'`
+* Visualization: chart
+* Type: Bar Chart
+
+After saving this you can see your measurement on the main page. Hurrah! 🎉🥳
+
+
