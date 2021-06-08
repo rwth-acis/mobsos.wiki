@@ -151,7 +151,7 @@ Click on _+_ near _System Quality_.  Choose a name for your factor. Click _add m
 * name: myMeasure
 * query name: myQuery
 * SQL: 
-	`SELECT floor(remarks/10)*10 AS bin, count(*) AS count FROM message WHERE event = 'SERVICE_CUSTOM_MESSAGE_1'`
+	`SELECT floor(remarks/10)*10 AS bin, count(*) AS count FROM message WHERE event = 'SERVICE_CUSTOM_MESSAGE_1' GROUP BY bin ORDER BY bin DESC ` 
 * Visualization: chart
 * Type: Bar Chart
 
