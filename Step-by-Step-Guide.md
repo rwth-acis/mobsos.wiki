@@ -7,19 +7,37 @@ In this tutorial you will learn basic concepts of MOBSOS and how to set up requi
 
 ### Set up MySQL
 First you need to set up the database for storing the monitoring data.
-[MySQL :: Getting Started](https://dev.mysql.com/doc/mysql-getting-started/en/)
+Install a MySql:5.7. The easiest way is using docker.
+https://hub.docker.com/r/mysql/mysql-server/
+https://dev.mysql.com/doc/refman/5.7/en/installing.html
+
+First pull the image:
+
+	docker pull mysql/mysql-server:5.7
+
+Then run you database:
+
+	docker run --name=mysql -d -e MYSQL_ROOT_HOST=% -e MYSQL_ROOT_PASSWORD=123 mysql/mysql-server:5.7
+
+Wait until the container is healthy:
+
+	docker ps
+
+Check you can access the instance:
+
+	mysql -u root -p --protocol=tcp
 
 ### Set up MobSOS Data Processing
 * Clone the repo [mobsos-data-processing](https://github.com/rwth-acis/mobsos-data-processing). 
 
 * Create the database:
   ```
-  mysql -u root -e 'CREATE DATABASE LAS2PEERMON;'
+  mysql -u root --protocol=tcp -e 'CREATE DATABASE LAS2PEERMON;'
   ```
 * Set up the required tables:
 
   ```
-  mysql -u root LAS2PEERMON < etc/create_database.sql
+  mysql -u root --protocol=tcp LAS2PEERMON < etc/create_database.sql
   ```
 * Update `etc/i5.las2peer.services.mobsos.dataProcessing.MobSOSDataProcessingService.properties` file  
   (at least the `databasePassword` field)
@@ -157,4 +175,21 @@ Click on _+_ near _System Quality_.  Choose a name for your factor. Click _add m
 
 After saving this you can see your measurement on the main page. Hurrah! 🎉🥳
 
+
+### Surveys
+
+initialize the database
+
+	mysql -u root -p --protocol=tcp < etc/sql/schema.sql
+
+
+Edit the properties file in the etc folder.
+* staticContentUrl --> Comment this line
+* oidcClientId=localtestclient
+
+switch to java 8.  build the project.
+
+	ant all
+
+Edit the start script as before to run it on port 9016.
 
