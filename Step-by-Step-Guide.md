@@ -1,17 +1,17 @@
-
-
-In this tutorial you will learn basic concepts of MOBSOS and how to set up required services locally. We will start a test las2peer network and use some features of the MOBSOS. It is highly recommended to be familiar with las2peer and starting las2peer networks 
+In this tutorial, you will learn basic concepts of MOBSOS and how to set up required services locally. We will start a test las2peer network and use some features of MOBSOS. It is highly recommended to be familiar with las2peer and start las2peer networks. 
 (useful docs: 
 [Step by Step First Service](https://github.com/rwth-acis/las2peer-template-project/wiki/Step-By-Step%3A-First-Service), 
 [Starting A las2peer Network](https://github.com/rwth-acis/las2peer-template-project/wiki/Starting-A-las2peer-Network))
 
-### Set up MySQL
-First you need to set up the database for storing the monitoring data.
-Install a MySql:5.7. The easiest way is using docker.
-https://hub.docker.com/r/mysql/mysql-server/
-https://dev.mysql.com/doc/refman/5.7/en/installing.html
+# Set up MySQL
+MobSOS logs messages in a MySQL database. First, you need to set up the database for storing the monitoring data.
 
-First pull the image:
+## Using Docker
+If you have Docker installed on your machine, you can run MySQL from inside a docker container. Please note that there might be incompatibility issues when running a Windows operating system, in this case, we recommend running MySQL locally. Refer to the next session for running MySQL locally. 
+[Official image](https://hub.docker.com/r/mysql/mysql-server/), 
+[Documentation](https://dev.mysql.com/doc/refman/5.7/en/installing.html)
+
+First, pull the image:
 
 	docker pull mysql/mysql-server:5.7
 
@@ -26,38 +26,49 @@ Wait until the container is healthy:
 Check you can access the instance:
 
 	mysql -u root -p --protocol=tcp
+## Using a local MySQL server
+Download the [MySQL Community Server](https://dev.mysql.com/downloads/mysql/) and follow the installation wizard. Note that you will have to provide a password for the root user. We will need that password later.
+On Windows, after the installation, you might need to start the MySQL server (You can also add it to the startup tasks refer to [this](https://superuser.com/a/666523)). Add the binary folder location of MySQL to your` PATH` environment (`C:\Program Files\MySQL\MySQL Shell 8.0\bin\` in our case). Run `mysql --version` to check if the installation was successful.
+Run 
+```bat
+MySQL -u root -p <your-password>
+```
+to check the connection to the database
 
-### Set up MobSOS Data Processing
+# Set up MobSOS Data Processing
 * Clone the repo [mobsos-data-processing](https://github.com/rwth-acis/mobsos-data-processing). 
 
 * Create the database:
   ```
   mysql -u root --protocol=tcp -e 'CREATE DATABASE LAS2PEERMON;'
   ```
-* Set up the required tables:
-
+* Make sure you are in the root directory of mobsos-data-processing. Set up the required tables:
   ```
   mysql -u root --protocol=tcp LAS2PEERMON < etc/create_database.sql
   ```
 * Update `etc/i5.las2peer.services.mobsos.dataProcessing.MobSOSDataProcessingService.properties` file  
   (at least the `databasePassword` field)
-* make sure you are using Java 14:
+* Make sure you are using the right Java version (provided in the `gradle.properties` file):
   ```
-  (Mac OS) export JAVA_HOME=`/usr/libexec/java_home -v 14`
-  java -version
+  java --version
   ```
 
 * Build the project:
+  The project is built using gradle
 
   ```
-  ant all
+  gradle build
   ```
 
-* Run the service
-  ```
+* Run the service. On Linux or MacOS:
+  ```sh
   ./bin/start_network.sh
   ```
-  this will run the service listening on port 9011
+  For Windows:
+  ```bat
+  ./bin/start_network.bat
+  ```
+  this will run the service listening on port 9011 by default.
 
 ### Custom Las2Peer Service
 In this step we set up the service whose metrics we want to observe. It is recommended to read [this manual](https://github.com/rwth-acis/mobsos-data-processing/wiki/Manual) here.
