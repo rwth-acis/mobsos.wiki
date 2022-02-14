@@ -55,7 +55,7 @@ On Windows, after the installation, you might need to start the MySQL server (Yo
 Run
 
 ```bat
-MySQL -u root -p <your-password>
+mysql -u root -p <your-password>
 ```
 
 to check the connection to the database
