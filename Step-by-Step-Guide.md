@@ -9,9 +9,18 @@ MobSOS is comprised of the following services:
 
 * MobSOS Data processing: This service is used to save the logged messages in the database
 * las2peer Contact Serrvice: This service manages the communities inside your network.  
-* MobSOS Success Modeling: This service is used to create MobSOS success models for services in the las2peer network
+* MobSOS Success Modeling: This service is used to create MobSOS success models for communinities and services in the las2peer network
+* MobSOS Query visualization service: This service is used to retrieve data for the visualizations of success measures
+* MobSOS Surveys: This service is used to create surveys.
 
-*
+## Prerequisites
+
+There are several prerequisites for development using las2peer.
+
+* Java 17 (in some cases 8, or 14. Please check the respective documentation for the service for compatibility)
+* Gradle (or ANT for some services). Make sure to install the Gradle distribution that is compatible with the Java version required for your project. Check the [Compatability Matrix](https://docs.gradle.org/current/userguide/compatibility.html) for more information.
+* MySQL for some services
+Please make sure that both Java and Gradle are installed on your system. Follow the MySQL setup section below
 
 ## Set up MySQL
 
