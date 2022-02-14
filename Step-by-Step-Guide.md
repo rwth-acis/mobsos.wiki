@@ -127,25 +127,25 @@ This will also start webConnector on port 8080. On editing other services' start
 
 Now we want to test our method. In the interactive command line of your service type:
 
-```
+```bat
 registerUserAgent('alice', 'pwalice')
 ```
 
 To be registered as alice. Then run you method with:
 
-```
+```bat
 invoke('i5.las2peer.services.newService.NewService@1.0.0','helloWorld', '')
 ```
 
 Here you should see
 
-```
+```bat
 result: Hello World!
 ```
 
 And you can verify that your custom message has submitted to the database by running
 
-```
+```sql
 select * from message order by id desc limit 10;
 ```
 
@@ -167,7 +167,7 @@ We will add a community later when we have set up the Evaluation Center.
 
 Now we want to visualize our metric. Edit the property file in the `etc` directory. Then build the project
 
-```
+```bat
 ./gradlew build
 ```
 
@@ -212,14 +212,14 @@ For more information refer to this [Manual](https://github.com/rwth-acis/mobsos-
 
 initialize the tables in the database
 
-```
+```bat
   mysql -u root -p --protocol=tcp < ./bin/db.sql
 ```
 
 Edit the properties file in the etc folder.
 Edit properties file to set database variables and build the project:
 
-```
+```bat
 ./gradlew build
 ```
 
