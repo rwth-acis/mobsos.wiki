@@ -103,7 +103,37 @@ to check the connection to the database
   ./bin/start_network.bat
   ```
 
-  this will run the service listening on port 9011 by default.
+this will run the service listening on port 9011 by default.
+You can test that the node is running by opening a browser and typing `localhost:8080` into the address bar. You should see a Page called las2peer Node Front-End.
+Make sure not to close the terminal as this will also shut down the node and the services running on it.
+Type
+
+```bat
+getLocalNodeInfo()
+```
+
+into the interactive shell. This will provide you with the following info
+
+```xml
+i5.las2peer.tools.L2pNodeLauncher@52d6cd34 > getLocalNodeInfo()
+  ok  
+        result: 
+<las2peerNode>
+        <adminEmail>las2peer@dbis.rwth-aachen.de</adminEmail>
+        <description>This node hosts the MobSOS Data Processing Service</description>
+        <services>
+                <serviceClass>i5.las2peer.services.mobsos.dataProcessing.MobSOSDataProcessingService@1.0.1</serviceClass>
+        </services>
+        <nodeHandle>
+                <plain><![CDATA[[RSNH: <0xB47FD5..>/USER/192.168.178.58:9011]]]></plain>
+                <serialized encoding="base64">...</serialized>
+        </nodeHandle>
+</las2peerNode>
+
+status: OK_PROCEED
+```
+
+Note down the IP address (in our case `192.168.178.58:9011`) used as we will need it later. We will refer to it as `IP_OF_MOBSOS` from now on
 
 ## Custom Las2Peer Service
 
@@ -160,7 +190,8 @@ clone the project and build it.
 ./gradlew build
 ```
 
-Then, edit the start script and add these options: `--bootstrap YOUR_IP:9011 -p 9013` to run it on port 9013 and connect it to the network.
+Then, edit the start script and add these options: `-b IP_OF_MOBSOS:9011 -p 9013` to run it on port 9013 and connect it to the network.
+
 We will add a community later when we have set up the Evaluation Center.
 
 ## Query Visualization Service
@@ -171,7 +202,7 @@ Now we want to visualize our metric. Edit the property file in the `etc` directo
 ./gradlew build
 ```
 
-Then, edit the start script and add these options: `--bootstrap YOUR_IP:9011 -p 9014` to run it on port 9014 and connect it to the network
+Then, edit the start script and add these options: `-b IP_OF_MOBSOS:9011 -p 9014` to run it on port 9014 and connect it to the network
 
 To check every service is connected you can use las2peer node frontend: <http://localhost:8080/las2peer/webapp/status>
 You should see nodes with 9012, 9013, 9014 ports on the _Known Nodes In Network_ part. If any service is not visible there you can restart that node.
@@ -223,7 +254,7 @@ Edit properties file to set database variables and build the project:
 ./gradlew build
 ```
 
-Edit the start script as before to run it on port 9015.
+Then, edit the start script and add these options: `-b IP_OF_MOBSOS:9011 -p 9015` to run it on port 9015 and connect it to the network.
 
 ## Evaluation Center
 
