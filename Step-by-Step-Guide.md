@@ -152,7 +152,8 @@ public class NewService extends Service {
 }  
 ```
 
-Next, build your service. Then, edit the start script and add these options: `--observer --bootstrap YOUR_IP:9011 -p 9012` to run it on port 9012 and connect it to the Data-Processing service.
+Next, build your service. Then, edit the start script and add these options: `--observer -b IP_OF_MOBSOS:9011 -p 9012` to run it on port 9012 and connect it to the Data-Processing service.
+The `--observer` flag is used to monitor the service.
 This will also start webConnector on port 8080. On editing other services' start script you should remove the `startWebConnector` command otherwise you will get "port is already in use" error.
 
 Now we want to test our method. In the interactive command line of your service type:
